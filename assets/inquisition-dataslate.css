@@ -202,7 +202,6 @@ html[data-theme="dataslate"] .theme-button .theme-icon-dataslate {
 
   /* ---------- 目录与正文：磷光屏 ---------- */
   html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"] {
-    --slate-mono: "Cascadia Mono", Consolas, "SF Mono", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace;
     --nav-bg: #090d0b;
     --nav-surface: #111a16;
     --nav-hover: #121c17;
@@ -228,11 +227,6 @@ html[data-theme="dataslate"] .theme-button .theme-icon-dataslate {
     --table-hover: #15221c;
     --scrollbar-thumb: rgba(112, 230, 163, 0.25);
     --scrollbar-thumb-hover: rgba(112, 230, 163, 0.5);
-  }
-
-  html[data-webhelp-flavor="dataslate"] body.nav-page,
-  html[data-webhelp-flavor="dataslate"].webhelp-topic-document body {
-    font-family: var(--slate-mono);
   }
 
   html[data-webhelp-flavor="dataslate"] .nav-node > a.is-selected {
