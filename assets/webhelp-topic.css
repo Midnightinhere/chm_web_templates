@@ -1,16 +1,16 @@
 :root {
-  --topic-bg: #fbfaf8;
-  --topic-surface: #fbfaf8;
-  --topic-surface-muted: #f1efeb;
+  --topic-bg: #ffffff;
+  --topic-surface: #ffffff;
+  --topic-surface-muted: #f4f4f6;
   --topic-text: #1f1f21;
-  --topic-text-muted: #66645f;
-  --topic-border: #dedcd6;
+  --topic-text-muted: #626266;
+  --topic-border: #e1e1e4;
   --topic-accent: #a3191b;
   --topic-accent-soft: #f3e3e1;
   --topic-link: #1f1f21;
   --topic-warning: #8a5b00;
   --topic-warning-bg: #f5efdd;
-  --topic-info-bg: #f1efeb;
+  --topic-info-bg: #f4f4f6;
   --scrollbar-thumb: rgba(26, 26, 28, 0.2);
   --scrollbar-thumb-hover: rgba(26, 26, 28, 0.38);
   --scrollbar-track: transparent;

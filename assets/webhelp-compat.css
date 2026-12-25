@@ -1,9 +1,9 @@
 :root {
   --compat-sidebar-width: 288px;
-  --compat-bg: #fbfaf8;
-  --compat-surface: #f4f3f0;
+  --compat-bg: #ffffff;
+  --compat-surface: #f7f7f8;
   --compat-text: #1f1f21;
-  --compat-border: #dedcd6;
+  --compat-border: #e1e1e4;
   --compat-accent: #a3191b;
   --scrollbar-thumb: rgba(26, 26, 28, 0.2);
   --scrollbar-thumb-hover: rgba(26, 26, 28, 0.38);

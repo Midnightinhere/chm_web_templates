@@ -181,3 +181,49 @@ body .result-snippet mark {
 .local-search-page .empty-state {
   padding-block: 20px;
 }
+
+/* 可展开的目录项显示骷髅典籍图标，单独的页面不显示。
+   图标占据原箭头位置，展开箭头移到行尾，文字起点不变。 */
+.nav-node > a:first-child:not(:last-of-type) + a:last-of-type {
+  padding-right: 34px;
+}
+
+.nav-node > a:first-child:not(:last-of-type) + a:last-of-type::after {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 3px;
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--nav-muted);
+  border: 0;
+  -webkit-mask: url("dh-icon-codex.png") center / contain no-repeat;
+  mask: url("dh-icon-codex.png") center / contain no-repeat;
+  content: "";
+}
+
+.nav-node > a:first-child:not(:last-of-type) + a:last-of-type:hover::after {
+  background: currentColor;
+}
+
+.nav-node > a:first-child:not(:last-of-type) + a.is-selected:last-of-type::after {
+  background: var(--nav-accent);
+}
+
+.nav-node > a:first-child:not(:last-of-type),
+.nav-node > a.nav-disclosure {
+  right: 2px;
+  left: auto;
+}
+
+/* 本地搜索的空结果提示 */
+.local-search-page .empty-state::before {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  background: var(--nav-muted);
+  -webkit-mask: url("dh-icon-find.png") center / contain no-repeat;
+  mask: url("dh-icon-find.png") center / contain no-repeat;
+  content: "";
+}

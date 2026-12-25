@@ -24,6 +24,7 @@ DND5e 不全书 WebHelp 模板。模板保留 WinCHM / `wcp2web` 占位符，输
 
 - 颜色：各样式表顶部的变量块（`webhelp-shell.css`、`webhelp-nav.css`、`webhelp-topic.css`、`content-enhance.css`、`webhelp-compat.css`）。
 - 版式：`assets/inquisition-shell.css`（外壳）、`inquisition-nav.css`（目录与搜索）、`inquisition-topic.css`（正文），与上游样式分开存放，便于合并上游更新。
-- 图片：`assets/dh-aquila.png`（单色鹰徽，由 CSS 上色）、`assets/dh-inquisition.png`（标签页图标）。
+- 图片：`assets/dh-inquisition-i.png`（顶栏徽记）、`assets/dh-aquila.png`（文末鹰徽），均为单色遮罩，由 CSS 上色；`assets/dh-favicon.png`（标签页图标）。
+- 目录图标：可展开的目录项统一用 `assets/dh-icon-codex.png`（单色遮罩），单独的页面不带图标，规则在 `assets/inquisition-nav.css`。
 - 数据板模式：`assets/inquisition-dataslate.css`，以深色主题为底，另加 `data-theme="dataslate"`（外壳）与 `data-webhelp-flavor="dataslate"`（目录、正文）。
 - 默认主题为深色；如需改回浅色，修改 `index.htm`、`assets/webhelp-prepaint.js` 与 `assets/webhelp-shell.js` 中的默认值。
