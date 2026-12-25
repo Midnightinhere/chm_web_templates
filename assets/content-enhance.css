@@ -1,14 +1,14 @@
 :root {
-  --table-header: #f1efec;
-  --table-stripe: #faf9f7;
-  --table-hover: #f6f2ef;
+  --table-header: transparent;
+  --table-stripe: transparent;
+  --table-hover: #f1efeb;
   --table-border: var(--topic-border, #dedbd7);
   --table-text: var(--topic-text, #242629);
   --quickref-surface: var(--topic-surface, #ffffff);
   --quickref-muted: var(--topic-surface-muted, #f7f7f8);
   --quickref-text-muted: var(--topic-text-muted, #666a70);
   --quickref-accent: var(--topic-accent, #800000);
-  --quickref-focus: #2563eb;
+  --quickref-focus: #a3191b;
   --statblock-surface: var(--topic-surface, #ffffff);
   --statblock-muted: var(--topic-surface-muted, #f7f7f8);
   --statblock-text: var(--topic-text, #242629);
@@ -1298,9 +1298,9 @@ html.webhelp-topic-document .statblock-layout-scroll {
 }
 
 :root[data-webhelp-theme="dark"] {
-  --table-header: #292526;
-  --table-stripe: #1d1f21;
-  --table-hover: #252326;
+  --table-header: transparent;
+  --table-stripe: transparent;
+  --table-hover: #18181b;
   --statblock-ability-cell-1: #2e2525;
   --statblock-ability-cell-2: #392d2e;
   --statblock-ability-cell-3: #252b29;

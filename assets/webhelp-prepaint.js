@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var script = document.currentScript;
   var kind = script ? script.getAttribute("data-webhelp-kind") || "" : "";
-  var setting = "light";
+  var setting = "dark";
   var fontSize = 16;
   var uiFontSize = 14;
 

@@ -1,0 +1,211 @@
+/* 审判庭主题：外壳。颜色变量在 webhelp-shell.css 顶部，这里只管版式。 */
+@media (min-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+
+.app-header {
+  padding-right: 20px;
+  background: var(--bg);
+}
+
+/* 品牌区：单色天鹰与标题，与侧栏连成一体 */
+.brand {
+  gap: 14px;
+  padding: 0 16px 0 24px;
+  color: var(--text);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.brand::before {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 24px;
+  background: var(--accent);
+  -webkit-mask: url("dh-aquila.png") center / contain no-repeat;
+  mask: url("dh-aquila.png") center / contain no-repeat;
+  content: "";
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.brand-version {
+  margin-left: 0;
+  color: var(--text-muted);
+}
+
+.global-search {
+  height: 40px;
+  padding: 0 10px 0 14px;
+  border-color: transparent;
+  border-radius: 4px;
+}
+
+.global-search:focus-within {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+.global-search input:focus-visible {
+  outline: 0;
+}
+
+.global-search kbd {
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.icon-button,
+.command-button,
+.menu-command {
+  color: var(--text-muted);
+  border-radius: 4px;
+}
+
+.icon-button:hover,
+.command-button:hover {
+  color: var(--text);
+}
+
+.icon {
+  stroke-width: 1.5;
+}
+
+.more-menu,
+.font-adjust-menu,
+.global-search-help {
+  border-radius: 6px;
+}
+
+.sidebar {
+  border-right-color: var(--border);
+}
+
+.sidebar-tabs {
+  gap: 24px;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  padding: 0 24px;
+  border-bottom: 0;
+}
+
+.sidebar-tabs button {
+  padding: 0;
+}
+
+.sidebar-tabs button:hover {
+  background: transparent;
+}
+
+.sidebar-tabs button[aria-selected="true"] {
+  color: var(--text);
+}
+
+.sidebar-tabs button[aria-selected="true"]::after {
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 2px;
+}
+
+.sidebar-view-label {
+  padding: 0 16px 0 24px;
+  color: var(--text);
+  border-bottom: 0;
+}
+
+.sidebar-collapse {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0 24px;
+  padding-bottom: env(safe-area-inset-bottom);
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.sidebar-restore {
+  top: 14px;
+  left: 0;
+  width: 30px;
+  height: 40px;
+  background: var(--surface);
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  /* 桌面端已有“收起目录”与侧边展开钮，顶栏不再重复 */
+  .icon-button.sidebar-toggle {
+    display: none;
+  }
+
+  body.sidebar-collapsed .brand {
+    padding-left: 24px;
+    background: transparent;
+    border-right-color: transparent;
+  }
+
+  .print-button span,
+  .font-adjust-label {
+    display: none;
+  }
+
+  .font-adjust-glyph {
+    display: inline;
+    color: inherit;
+  }
+
+  .font-adjust-button,
+  .print-button {
+    justify-content: center;
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-header {
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  .brand,
+  body.sidebar-collapsed .brand {
+    gap: 9px;
+    padding: 0 4px;
+    background: transparent;
+    border-right: 0;
+  }
+
+  .brand::before {
+    flex-basis: 32px;
+    width: 32px;
+    height: 17px;
+  }
+
+  .brand-title {
+    letter-spacing: 0.03em;
+  }
+
+  .font-adjust-glyph {
+    color: inherit;
+  }
+
+  .icon-button.sidebar-toggle {
+    min-width: 40px;
+    color: var(--text-muted);
+  }
+
+  .mobile-action-label {
+    display: none;
+  }
+}

@@ -1,34 +1,34 @@
 :root {
-  --nav-bg: #ffffff;
-  --nav-surface: #f7f7f8;
-  --nav-hover: #f0f1f3;
-  --nav-text: #292b2f;
-  --nav-muted: #6c7076;
-  --nav-border: #e0e2e5;
-  --nav-accent: #991b1b;
-  --nav-accent-soft: #fbeaea;
-  --nav-link: #1d5fa7;
-  --nav-focus: #2563eb;
-  --scrollbar-thumb: rgba(41, 43, 47, 0.26);
-  --scrollbar-thumb-hover: rgba(41, 43, 47, 0.42);
+  --nav-bg: #f4f3f0;
+  --nav-surface: #eae8e4;
+  --nav-hover: #e9e7e2;
+  --nav-text: #2b2b2d;
+  --nav-muted: #66645f;
+  --nav-border: #dedcd6;
+  --nav-accent: #a3191b;
+  --nav-accent-soft: #f0dedb;
+  --nav-link: #a3191b;
+  --nav-focus: #a3191b;
+  --scrollbar-thumb: rgba(26, 26, 28, 0.2);
+  --scrollbar-thumb-hover: rgba(26, 26, 28, 0.38);
   --scrollbar-track: transparent;
   --webhelp-ui-font-size: 14px;
   color-scheme: light;
 }
 
 :root[data-webhelp-theme="dark"] {
-  --nav-bg: #17191c;
-  --nav-surface: #1e2125;
-  --nav-hover: #272b30;
-  --nav-text: #e7e9ec;
-  --nav-muted: #a7acb3;
-  --nav-border: #34383e;
-  --nav-accent: #df6b6b;
-  --nav-accent-soft: #3a2022;
-  --nav-link: #72a7e4;
-  --nav-focus: #72a7ff;
-  --scrollbar-thumb: rgba(231, 233, 236, 0.3);
-  --scrollbar-thumb-hover: rgba(231, 233, 236, 0.48);
+  --nav-bg: #141416;
+  --nav-surface: #1d1d20;
+  --nav-hover: #1f1f23;
+  --nav-text: #cfccc5;
+  --nav-muted: #9a978f;
+  --nav-border: #27272b;
+  --nav-accent: #e8584c;
+  --nav-accent-soft: #2c1716;
+  --nav-link: #e8584c;
+  --nav-focus: #e8584c;
+  --scrollbar-thumb: rgba(236, 234, 229, 0.18);
+  --scrollbar-thumb-hover: rgba(236, 234, 229, 0.36);
   --scrollbar-track: transparent;
   color-scheme: dark;
 }
