@@ -1,7 +1,7 @@
 :root {
   --table-header: transparent;
   --table-stripe: transparent;
-  --table-hover: #f1efeb;
+  --table-hover: #f4f4f6;
   --table-border: var(--topic-border, #dedbd7);
   --table-text: var(--topic-text, #242629);
   --quickref-surface: var(--topic-surface, #ffffff);

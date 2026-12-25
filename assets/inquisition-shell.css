@@ -10,7 +10,7 @@
   background: var(--bg);
 }
 
-/* 品牌区：单色天鹰与标题，与侧栏连成一体 */
+/* 品牌区：单色审判庭徽记与标题，与侧栏连成一体 */
 .brand {
   gap: 14px;
   padding: 0 16px 0 24px;
@@ -20,12 +20,12 @@
 }
 
 .brand::before {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 24px;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 32px;
   background: var(--accent);
-  -webkit-mask: url("dh-aquila.png") center / contain no-repeat;
-  mask: url("dh-aquila.png") center / contain no-repeat;
+  -webkit-mask: url("dh-inquisition-i.png") center / contain no-repeat;
+  mask: url("dh-inquisition-i.png") center / contain no-repeat;
   content: "";
 }
 
@@ -187,9 +187,9 @@
   }
 
   .brand::before {
-    flex-basis: 32px;
-    width: 32px;
-    height: 17px;
+    flex-basis: 19px;
+    width: 19px;
+    height: 26px;
   }
 
   .brand-title {

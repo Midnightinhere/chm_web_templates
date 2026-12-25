@@ -1,10 +1,10 @@
 :root {
-  --nav-bg: #f4f3f0;
-  --nav-surface: #eae8e4;
-  --nav-hover: #e9e7e2;
+  --nav-bg: #f7f7f8;
+  --nav-surface: #eeeef0;
+  --nav-hover: #ececef;
   --nav-text: #2b2b2d;
-  --nav-muted: #66645f;
-  --nav-border: #dedcd6;
+  --nav-muted: #626266;
+  --nav-border: #e1e1e4;
   --nav-accent: #a3191b;
   --nav-accent-soft: #f0dedb;
   --nav-link: #a3191b;
