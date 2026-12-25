@@ -1,0 +1,110 @@
+/* 审判庭主题：正文。颜色变量在 webhelp-topic.css 顶部。
+   不改动旧正文的 p、h5、h6 间距，也不改写 topic 文件。 */
+@media screen {
+  html.webhelp-topic-document body {
+    max-width: 1040px;
+    min-height: 100vh;
+    padding: 72px clamp(32px, 6vw, 88px) 96px;
+    line-height: 1.85;
+  }
+
+  html.webhelp-topic-document ::selection {
+    color: #ffffff;
+    background: #a3191b;
+  }
+
+  /* 文末标记 */
+  html.webhelp-topic-document body::after {
+    display: block;
+    clear: both;
+    width: 56px;
+    height: 29px;
+    margin: 88px auto 0;
+    background: var(--topic-border);
+    -webkit-mask: url("dh-aquila.png") center / contain no-repeat;
+    mask: url("dh-aquila.png") center / contain no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+}
+
+html.webhelp-topic-document h1 {
+  margin-bottom: 40px;
+  color: var(--topic-text);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+html.webhelp-topic-document h2 {
+  margin: 64px 0 18px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+html.webhelp-topic-document h3 {
+  margin: 40px 0 12px;
+  font-size: 1.22rem;
+  font-weight: 600;
+}
+
+html.webhelp-topic-document[data-webhelp-theme="dark"] :is(h1, h2, h3) {
+  color: #f5f3ee;
+}
+
+html.webhelp-topic-document a {
+  text-decoration-color: var(--topic-accent);
+  text-underline-offset: 4px;
+}
+
+html.webhelp-topic-document a:hover {
+  color: var(--topic-accent);
+}
+
+html.webhelp-topic-document hr {
+  margin: 48px 0;
+}
+
+html.webhelp-topic-document blockquote {
+  margin: 32px 0;
+  padding: 2px 0 2px 24px;
+  font-size: 1.1em;
+  border-left: 2px solid var(--topic-accent);
+}
+
+/* 表格：无底色，仅以细线分行 */
+html.webhelp-topic-document table.table-enhanced thead th,
+html.webhelp-topic-document table.table-enhanced > tbody > tr:first-child > th,
+html.webhelp-topic-document table.table-enhanced > tr:first-child > th {
+  color: var(--topic-text-muted);
+  font-size: 0.88em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--topic-text-muted);
+}
+
+html.webhelp-topic-document pre,
+html.webhelp-topic-document :not(pre) > code,
+html.webhelp-topic-document .webhelp-callout {
+  border-color: transparent;
+  border-radius: 4px;
+}
+
+@media screen and (max-width: 767px) {
+  html.webhelp-topic-document body {
+    padding: 36px max(20px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    line-height: 1.8;
+  }
+
+  html.webhelp-topic-document h1 {
+    margin-bottom: 28px;
+    font-size: 2.1rem;
+  }
+
+  html.webhelp-topic-document h2 {
+    margin-top: 48px;
+    font-size: 1.45rem;
+  }
+}

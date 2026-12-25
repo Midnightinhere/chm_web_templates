@@ -19,3 +19,10 @@ DND5e 不全书 WebHelp 模板。模板保留 WinCHM / `wcp2web` 占位符，输
 ## 正文颜色对比度修复
 
 现代 Shell 会在正文 iframe 中加载 `assets/webhelp-contrast.js`。工具按 WCAG 对比度计算实际渲染后的文字和背景，只对低于阈值的文字临时提高前景色，不修改生成的 topic 文件；半透明背景、渐变背景和不可见节点会跳过。可在正文 iframe 控制台使用 `WebHelpContrast.audit()` 查看报告，使用 `WebHelpContrast.restore()` 恢复原色，或 `WebHelpContrast.setMode("off")` 关闭自动修复。单页可在根元素设置 `data-webhelp-contrast-threshold="3"` 调整阈值；确需保留装饰性低对比度文字时，可给节点加 `data-webhelp-contrast-ignore`。
+
+## 审判庭主题
+
+- 颜色：各样式表顶部的变量块（`webhelp-shell.css`、`webhelp-nav.css`、`webhelp-topic.css`、`content-enhance.css`、`webhelp-compat.css`）。
+- 版式：`assets/inquisition-shell.css`（外壳）、`inquisition-nav.css`（目录与搜索）、`inquisition-topic.css`（正文），与上游样式分开存放，便于合并上游更新。
+- 图片：`assets/dh-aquila.png`（单色鹰徽，由 CSS 上色）、`assets/dh-inquisition.png`（标签页图标）。
+- 默认主题为深色；如需改回浅色，修改 `index.htm`、`assets/webhelp-prepaint.js` 与 `assets/webhelp-shell.js` 中的默认值。

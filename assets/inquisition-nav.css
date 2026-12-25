@@ -1,0 +1,183 @@
+/* 审判庭主题：目录、索引、书签、搜索。颜色变量在 webhelp-nav.css 顶部。 */
+.contents-tools {
+  padding: 6px 24px 10px;
+  border-bottom: 0;
+}
+
+.directory-filter input,
+.panel-input,
+body #keyword,
+body .filter-select {
+  border-color: transparent;
+  border-radius: 4px;
+}
+
+.directory-filter input:focus-visible,
+.panel-input:focus-visible,
+body #keyword:focus {
+  background: var(--nav-surface);
+  border-color: var(--nav-muted);
+  outline: 0;
+  box-shadow: none;
+}
+
+.tree-actions {
+  margin: 8px 0 0 -8px;
+}
+
+.tree-actions svg {
+  stroke-width: 1.5;
+}
+
+.navigation-scroll {
+  padding: 4px 12px 32px 12px;
+}
+
+/* 目录行：去掉文档图标，靠缩进与字重区分层级 */
+.nav-node > a:last-of-type {
+  min-height: 36px;
+  padding: 7px 10px 7px 30px;
+  border-radius: 4px;
+}
+
+.nav-node > a:last-of-type::before,
+.nav-node > a:last-of-type::after {
+  display: none;
+}
+
+.nav-node > a:first-child:not(:last-of-type),
+.nav-node > a.nav-disclosure {
+  top: 4px;
+  border-radius: 4px;
+}
+
+.nav-node > a:first-child:not(:last-of-type)::before,
+.nav-node > a.nav-disclosure::before {
+  width: 6px;
+  height: 6px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.nav-node > a.is-selected,
+.nav-node > a:has(.selected) {
+  color: var(--nav-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-node > a.is-selected::before,
+.nav-node > a:has(.selected)::before,
+.nav-node > a:first-child:not(:last-of-type) + a.is-selected:last-of-type::before {
+  display: block;
+  top: 9px;
+  bottom: 9px;
+  left: -12px;
+  width: 3px;
+  height: auto;
+  background: var(--nav-accent);
+  border: 0;
+  border-radius: 0;
+}
+
+.panel-page,
+body .search-container,
+body .results-wrapper {
+  padding-inline: 24px;
+}
+
+.panel-heading,
+body .search-title {
+  margin: 4px 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.panel-button,
+body .btn,
+body .results-info,
+body .results-list-container,
+body .search-help-bubble {
+  border-radius: 4px;
+}
+
+.panel-button-primary,
+body .btn-primary {
+  color: #ffffff;
+  background: #a3191b;
+  border: 1px solid transparent;
+}
+
+.panel-button-primary:hover,
+body .btn-primary:hover {
+  background: #861214;
+}
+
+body .results-info,
+body .result-rank {
+  color: var(--nav-muted);
+  background: transparent;
+}
+
+body .result-item.selected {
+  background: var(--nav-hover);
+}
+
+body .result-title-text mark,
+body .result-snippet mark {
+  color: var(--nav-accent);
+  background: transparent;
+  font-weight: 600;
+}
+
+/* 仅本地搜索回退页：整理原本未加样式的控件 */
+.local-search-page #keyword {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+}
+
+.local-search-page .options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0;
+}
+
+.local-search-page .btn-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.local-search-page .btn {
+  cursor: pointer;
+}
+
+.local-search-page .btn-ghost {
+  grid-column: auto;
+  color: var(--nav-text);
+  background: transparent;
+  border: 1px solid var(--nav-border);
+}
+
+.local-search-page .results-info {
+  padding: 6px 0;
+}
+
+.local-search-page .results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.local-search-page .result-item {
+  margin-inline: -12px;
+  padding: 12px;
+  border-top: 1px solid var(--nav-border);
+  cursor: pointer;
+}
+
+.local-search-page .empty-state {
+  padding-block: 20px;
+}

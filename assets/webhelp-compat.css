@@ -1,12 +1,12 @@
 :root {
   --compat-sidebar-width: 288px;
-  --compat-bg: #f4f5f7;
-  --compat-surface: #ffffff;
-  --compat-text: #242629;
-  --compat-border: #dfe1e5;
-  --compat-accent: #991b1b;
-  --scrollbar-thumb: rgba(36, 38, 41, 0.26);
-  --scrollbar-thumb-hover: rgba(36, 38, 41, 0.42);
+  --compat-bg: #fbfaf8;
+  --compat-surface: #f4f3f0;
+  --compat-text: #1f1f21;
+  --compat-border: #dedcd6;
+  --compat-accent: #a3191b;
+  --scrollbar-thumb: rgba(26, 26, 28, 0.2);
+  --scrollbar-thumb-hover: rgba(26, 26, 28, 0.38);
   --scrollbar-track: transparent;
   font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
 }
