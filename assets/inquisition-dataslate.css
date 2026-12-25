@@ -1,0 +1,403 @@
+/* 数据板模式：以深色主题为底的风味层，外壳、目录、正文共用此文件。
+   外壳：html[data-theme="dataslate"]；目录与正文：html[data-webhelp-flavor="dataslate"]。 */
+.theme-button .theme-icon-dataslate {
+  display: none;
+}
+
+html[data-theme="dataslate"] .theme-button .theme-icon-dataslate {
+  display: block;
+}
+
+@media screen {
+  /* ---------- 外壳：哑光机身，全部纯色与细线 ---------- */
+  html[data-theme="dataslate"] {
+    --slate-line: #2b5040;
+    --slate-cut: 22px;
+    --bg: #090d0b;
+    --surface: #090d0b;
+    --surface-muted: #111a16;
+    --surface-hover: #15211b;
+    --text: #d3e6da;
+    --text-muted: #86a593;
+    --border: #1a2a22;
+    --border-strong: #2b5040;
+    --accent: #f2a94c;
+    --accent-hover: #ffc272;
+    --accent-soft: #2a1f0f;
+    --focus: #f2a94c;
+    --shadow-menu: 0 18px 44px rgba(0, 0, 0, 0.6);
+    --scrollbar-thumb: rgba(112, 230, 163, 0.25);
+    --scrollbar-thumb-hover: rgba(112, 230, 163, 0.5);
+  }
+
+  html[data-theme="dataslate"] .app-header {
+    border-bottom-color: transparent;
+  }
+
+  html[data-theme="dataslate"] .brand {
+    border-right-color: transparent;
+  }
+
+  html[data-theme="dataslate"] .brand::before {
+    background: #70e6a3;
+  }
+
+  html[data-theme="dataslate"] .global-search,
+  html[data-theme="dataslate"] .icon-button,
+  html[data-theme="dataslate"] .command-button,
+  html[data-theme="dataslate"] .more-menu,
+  html[data-theme="dataslate"] .font-adjust-menu,
+  html[data-theme="dataslate"] .global-search-help {
+    border-radius: 0;
+  }
+
+  /* 检索框：一条底线，聚焦时点亮 */
+  html[data-theme="dataslate"] .global-search {
+    border-color: transparent;
+    border-bottom-color: var(--slate-line);
+  }
+
+  html[data-theme="dataslate"] .global-search:focus-within {
+    border-color: transparent;
+    border-bottom-color: #70e6a3;
+  }
+
+  html[data-theme="dataslate"] .global-search input {
+    caret-color: #70e6a3;
+  }
+
+  /* 按钮：纯色切角块。切角会裁掉外描边，焦点改用内描边。 */
+  html[data-theme="dataslate"] .header-actions :is(.icon-button, .command-button),
+  html[data-theme="dataslate"] .icon-button.sidebar-toggle,
+  html[data-theme="dataslate"] .sidebar-tabs button,
+  html[data-theme="dataslate"] .sidebar-view-label button,
+  html[data-theme="dataslate"] .sidebar-collapse {
+    color: #a9c9b7;
+    background: #15221b;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+
+  html[data-theme="dataslate"] .header-actions :is(.icon-button, .command-button):hover,
+  html[data-theme="dataslate"] .icon-button.sidebar-toggle:hover,
+  html[data-theme="dataslate"] .sidebar-tabs button:hover,
+  html[data-theme="dataslate"] .sidebar-view-label button:hover,
+  html[data-theme="dataslate"] .sidebar-collapse:hover {
+    color: #e2f5e9;
+    background: #21382c;
+  }
+
+  html[data-theme="dataslate"] .header-actions :is(.icon-button, .command-button):is(:active, [aria-expanded="true"]),
+  html[data-theme="dataslate"] .sidebar-collapse:active,
+  html[data-theme="dataslate"] .sidebar-tabs button[aria-selected="true"] {
+    color: #0b120e;
+    background: #70e6a3;
+  }
+
+  html[data-theme="dataslate"] :is(.header-actions, .sidebar-tabs, .sidebar-view-label) button:focus-visible,
+  html[data-theme="dataslate"] .icon-button.sidebar-toggle:focus-visible,
+  html[data-theme="dataslate"] .sidebar-collapse:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px #f2a94c;
+  }
+
+  html[data-theme="dataslate"] .header-actions {
+    gap: 8px;
+  }
+
+  html[data-theme="dataslate"] .sidebar-tabs {
+    flex-basis: 56px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    align-items: center;
+    justify-content: stretch;
+  }
+
+  html[data-theme="dataslate"] .sidebar-tabs button {
+    height: 34px;
+  }
+
+  html[data-theme="dataslate"] .sidebar-tabs button[aria-selected="true"]::after {
+    display: none;
+  }
+
+  html[data-theme="dataslate"] .more-menu,
+  html[data-theme="dataslate"] .font-adjust-menu,
+  html[data-theme="dataslate"] .global-search-help {
+    background: #101814;
+    border-color: var(--slate-line);
+  }
+
+  html[data-theme="dataslate"] .sidebar {
+    border-right: 0;
+  }
+
+  html[data-theme="dataslate"] .sidebar-collapse {
+    flex-basis: 38px;
+    justify-content: center;
+    margin: 8px 24px calc(20px + env(safe-area-inset-bottom));
+    padding: 0;
+  }
+
+  html[data-theme="dataslate"] .sidebar-restore {
+    top: 50%;
+    z-index: 12;
+    width: 18px;
+    height: 56px;
+    color: #a9c9b7;
+    background: #15221b;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 8px, 100% calc(100% - 8px), 0 100%);
+    transform: translateY(-50%);
+  }
+
+  html[data-theme="dataslate"] .sidebar-restore:is(:hover, :focus-visible) {
+    color: #0b120e;
+    background: #70e6a3;
+    outline: 0;
+  }
+
+  /* 主屏：对角切角的细线框。::before 是线框，iframe 叠在其上并内缩 1px。 */
+  html[data-theme="dataslate"] .content-area {
+    position: relative;
+    padding: 5px 21px 21px 5px;
+  }
+
+  html[data-theme="dataslate"] body.sidebar-collapsed .content-area {
+    padding-left: 21px;
+  }
+
+  html[data-theme="dataslate"] .content-area::before,
+  html[data-theme="dataslate"] #content {
+    clip-path: polygon(0 0, calc(100% - var(--slate-cut)) 0, 100% var(--slate-cut), 100% 100%, var(--slate-cut) 100%, 0 calc(100% - var(--slate-cut)));
+  }
+
+  html[data-theme="dataslate"] .content-area::before {
+    position: absolute;
+    inset: 4px 20px 20px 4px;
+    background: var(--slate-line);
+    content: "";
+  }
+
+  html[data-theme="dataslate"] body.sidebar-collapsed .content-area::before {
+    left: 20px;
+  }
+
+  html[data-theme="dataslate"] #content {
+    position: relative;
+    background: #0d1411;
+  }
+
+  /* 文字光 */
+  html[data-theme="dataslate"] .brand::before {
+    filter: drop-shadow(0 0 7px rgba(112, 230, 163, 0.55));
+  }
+
+  html[data-theme="dataslate"] .brand-title {
+    text-shadow: 0 0 14px rgba(112, 230, 163, 0.4);
+  }
+
+  /* ---------- 目录与正文：磷光屏 ---------- */
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"] {
+    --slate-mono: "Cascadia Mono", Consolas, "SF Mono", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace;
+    --nav-bg: #090d0b;
+    --nav-surface: #111a16;
+    --nav-hover: #121c17;
+    --nav-text: #a9c4b4;
+    --nav-muted: #7f9e8c;
+    --nav-border: #1f3329;
+    --nav-accent: #f2a94c;
+    --nav-accent-soft: #2a1f0f;
+    --nav-link: #70e6a3;
+    --nav-focus: #f2a94c;
+    --topic-bg: #0d1411;
+    --topic-surface: #0d1411;
+    --topic-surface-muted: #131e19;
+    --topic-text: #b9d2c3;
+    --topic-text-muted: #86a593;
+    --topic-border: #213a2e;
+    --topic-accent: #f2a94c;
+    --topic-accent-soft: #2a1f0f;
+    --topic-link: #70e6a3;
+    --topic-info-bg: #131e19;
+    --topic-warning: #f2a94c;
+    --topic-warning-bg: #2a1f0f;
+    --table-hover: #15221c;
+    --scrollbar-thumb: rgba(112, 230, 163, 0.25);
+    --scrollbar-thumb-hover: rgba(112, 230, 163, 0.5);
+  }
+
+  html[data-webhelp-flavor="dataslate"] body.nav-page,
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document body {
+    font-family: var(--slate-mono);
+  }
+
+  html[data-webhelp-flavor="dataslate"] .nav-node > a.is-selected {
+    text-shadow: 0 0 11px rgba(242, 169, 76, 0.55);
+  }
+
+  html[data-webhelp-flavor="dataslate"] .nav-node > a.is-selected:last-of-type::before {
+    box-shadow: 0 0 9px rgba(242, 169, 76, 0.65);
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.directory-filter input, .panel-input, .panel-button, .btn, #keyword, .nav-node > a:last-of-type) {
+    border-radius: 0;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.directory-filter input, .panel-input, #keyword) {
+    border-bottom-color: #2b5040;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.directory-filter input, .panel-input, #keyword):focus {
+    border-color: transparent;
+    border-bottom-color: #70e6a3;
+  }
+
+  /* 目录工具与面板按钮，与外壳同一套切角 */
+  html[data-webhelp-flavor="dataslate"] .tree-actions {
+    gap: 6px;
+    margin-left: 0;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.tree-actions button, .panel-button, .btn) {
+    color: #a9c9b7;
+    background: #15221b;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.tree-actions button, .panel-button, .btn):hover {
+    color: #e2f5e9;
+    background: #21382c;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(.tree-actions button, .panel-button, .btn):focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px #f2a94c;
+  }
+
+  html[data-webhelp-flavor="dataslate"] body.local-search-page .btn {
+    padding-inline: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  html[data-webhelp-flavor="dataslate"] body.local-search-page .btn-group {
+    grid-template-columns: 3fr 4fr;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(button.panel-button-primary, button.btn-primary) {
+    color: #0b120e;
+    background: #70e6a3;
+  }
+
+  html[data-webhelp-flavor="dataslate"] :is(button.panel-button-primary, button.btn-primary):hover {
+    color: #0b120e;
+    background: #98f2bf;
+  }
+
+  /* 扫描线压到几乎不可见，只在屏幕空白处留一点纹理 */
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document {
+    background: repeating-linear-gradient(rgba(112, 230, 163, 0.022) 0 1px, transparent 1px 4px) fixed, #0d1411;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document body {
+    background: transparent;
+    border-inline: 0;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document ::selection {
+    color: #0d1411;
+    background: #70e6a3;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document :is(h1, h2, h3, h4, h5, h6),
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document :is(h1, h2, h3, h4, h5, h6) font {
+    color: #e2f5e9 !important;
+    font-family: inherit;
+    text-shadow: 0 0 16px rgba(112, 230, 163, 0.5);
+  }
+
+  /* 旧正文写死的颜色：强调色转琥珀，其余随屏幕色 */
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document font {
+    font-family: inherit;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document font[color] {
+    color: inherit !important;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document :is(p, li, td, div) font[color="#800000" i] {
+    color: #f2a94c !important;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document a {
+    text-decoration-color: #2f7a55;
+    text-shadow: 0 0 10px rgba(112, 230, 163, 0.35);
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document hr {
+    height: 0;
+    background: none;
+    border-top: 1px solid #2b5040;
+  }
+
+  /* 表格：细线网格，表头为深绿底、亮绿字。选择器重复类名，是为了压过 content-enhance.css 的深色表格规则 */
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"].webhelp-topic-document.webhelp-topic-document.webhelp-topic-document :is(table, td, th) {
+    border-color: #213a2e !important;
+  }
+
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"].webhelp-topic-document.webhelp-topic-document.webhelp-topic-document :is(td, th, tr, table):is([bgcolor], [style*="background" i], [data-webhelp-legacy-background]) {
+    background: #131e19 !important;
+  }
+
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"].webhelp-topic-document.webhelp-topic-document.webhelp-topic-document :is(td, th) {
+    color: inherit !important;
+  }
+
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"].webhelp-topic-document.webhelp-topic-document.webhelp-topic-document :is(thead th, td[bgcolor="#262626" i], td[bgcolor="#000000" i], td[style*="rgb(0,0,0)" i]) {
+    color: #8ff0b8 !important;
+    background: #193528 !important;
+    font-size: inherit;
+    font-weight: 600;
+  }
+
+  html[data-webhelp-flavor="dataslate"][data-webhelp-theme="dark"].webhelp-topic-document.webhelp-topic-document.webhelp-topic-document :is(thead th, td[bgcolor="#262626" i], td[bgcolor="#000000" i], td[style*="rgb(0,0,0)" i]) :is(font, a, span, strong, b, p) {
+    color: #8ff0b8 !important;
+  }
+
+  /* 插图：单色显像，悬停时还原 */
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document img {
+    filter: grayscale(1) sepia(1) hue-rotate(92deg) saturate(0.8) brightness(0.66);
+    transition: filter 200ms ease;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document img:hover {
+    filter: none;
+  }
+
+  html[data-webhelp-flavor="dataslate"].webhelp-topic-document body::after {
+    background: #2b5040;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  html[data-theme="dataslate"] {
+    --slate-cut: 14px;
+  }
+
+  html[data-theme="dataslate"] .content-area,
+  html[data-theme="dataslate"] body.sidebar-collapsed .content-area {
+    padding: 1px 7px 7px;
+  }
+
+  html[data-theme="dataslate"] .content-area::before,
+  html[data-theme="dataslate"] body.sidebar-collapsed .content-area::before {
+    inset: 0 6px 6px;
+  }
+}

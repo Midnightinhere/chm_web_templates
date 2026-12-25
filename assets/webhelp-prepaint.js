@@ -35,14 +35,15 @@
 
   try {
     var storedTheme = window.localStorage.getItem("5echm.webhelp.theme");
-    if (/^(light|dark|system)$/.test(storedTheme || "")) setting = storedTheme;
+    if (/^(light|dark|system|dataslate)$/.test(storedTheme || "")) setting = storedTheme;
     var storedFontSize = parseInt(window.localStorage.getItem("5echm.webhelp.fontSize"), 10);
     if (storedFontSize >= 14 && storedFontSize <= 48) fontSize = storedFontSize;
     var storedUiFontSize = parseInt(window.localStorage.getItem("5echm.webhelp.uiFontSize"), 10);
     if (storedUiFontSize >= 12 && storedUiFontSize <= 24) uiFontSize = storedUiFontSize;
   } catch (error) {}
 
-  var resolved = setting;
+  var flavor = setting === "dataslate" ? "dataslate" : "";
+  var resolved = flavor ? "dark" : setting;
   if (setting === "system") {
     try {
       resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -54,7 +55,10 @@
   if (kind !== "shell" && window.parent !== window) {
     try {
       var parentTheme = window.parent.document.documentElement.getAttribute("data-resolved-theme");
-      if (/^(light|dark)$/.test(parentTheme || "")) resolved = parentTheme;
+      if (/^(light|dark)$/.test(parentTheme || "")) {
+        resolved = parentTheme;
+        flavor = window.parent.document.documentElement.getAttribute("data-theme") === "dataslate" ? "dataslate" : "";
+      }
     } catch (error) {}
   }
 
@@ -67,6 +71,18 @@
   }
 
   root.setAttribute("data-webhelp-theme", resolved);
+  if (flavor) {
+    root.setAttribute("data-webhelp-flavor", flavor);
+    // 在正文绘制前载入数据板样式，避免翻页时先闪过普通深色。
+    if (script && script.src && document.head) {
+      var flavorLink = document.createElement("link");
+      flavorLink.id = "inquisitionDataslateStyles";
+      flavorLink.rel = "stylesheet";
+      flavorLink.setAttribute("blocking", "render");
+      flavorLink.href = script.src.replace(/[^\/?#]*(?:[?#].*)?$/, "inquisition-dataslate.css");
+      document.head.appendChild(flavorLink);
+    }
+  }
   if (kind === "nav" || kind === "search") root.setAttribute("data-search-theme", resolved);
   if (kind === "topic" && (" " + root.className + " ").indexOf(" webhelp-topic-document ") === -1) {
     root.className += (root.className ? " " : "") + "webhelp-topic-document";
