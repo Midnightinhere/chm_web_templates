@@ -204,11 +204,27 @@
   function resolvedTheme() {
     var setting = root.getAttribute("data-theme") || "system";
     if (setting === "system") return systemTheme && systemTheme.matches ? "dark" : "light";
+    if (setting === "dataslate") return "dark";
     return setting;
+  }
+
+  function applyDataslate(doc) {
+    var html = doc.documentElement;
+    if (root.getAttribute("data-theme") !== "dataslate") {
+      html.removeAttribute("data-webhelp-flavor");
+      return;
+    }
+    html.setAttribute("data-webhelp-flavor", "dataslate");
+    if (doc.getElementById("inquisitionDataslateStyles")) return;
+    ensureStylesheet(doc, "inquisitionDataslateStyles", resolveAsset("assets/inquisition-dataslate.css"));
+    var link = doc.getElementById("inquisitionDataslateStyles");
+    // 样式到位后重设一次主题属性，让对比度检查按新颜色重算。
+    if (link) link.addEventListener("load", function () { html.setAttribute("data-webhelp-theme", resolvedTheme()); });
   }
 
   function applyDocumentPreferences(doc, kind) {
     if (!doc || !doc.documentElement) return;
+    applyDataslate(doc);
     doc.documentElement.setAttribute("data-webhelp-theme", resolvedTheme());
     if (kind === "nav") doc.documentElement.setAttribute("data-search-theme", resolvedTheme());
     doc.documentElement.style.setProperty("--webhelp-ui-font-size", getUiFontSize() + "px");
@@ -228,11 +244,11 @@
   }
 
   function applyTheme(setting, persist) {
-    var value = /^(light|dark|system)$/.test(setting) ? setting : "system";
+    var value = /^(light|dark|system|dataslate)$/.test(setting) ? setting : "system";
     root.setAttribute("data-theme", value);
-    root.setAttribute("data-resolved-theme", value === "system" ? resolvedTheme() : value);
+    root.setAttribute("data-resolved-theme", resolvedTheme());
     themeSelect.value = value;
-    themeButton.setAttribute("aria-label", "当前主题：" + ({ system: "跟随系统", light: "浅色", dark: "深色" })[value]);
+    themeButton.setAttribute("aria-label", "当前主题：" + ({ system: "跟随系统", light: "浅色", dark: "深色", dataslate: "数据板" })[value]);
     if (persist !== false) writeStorage("theme", value);
     try {
       applyDocumentPreferences(contentFrame.contentDocument, "topic");
@@ -243,7 +259,9 @@
   }
 
   function cycleTheme() {
-    applyTheme(root.getAttribute("data-resolved-theme") === "dark" ? "light" : "dark", true);
+    var setting = root.getAttribute("data-theme");
+    var next = { light: "dark", dark: "dataslate", dataslate: "light" }[setting];
+    applyTheme(next || (resolvedTheme() === "dark" ? "light" : "dark"), true);
   }
 
   function getFontSize() {
